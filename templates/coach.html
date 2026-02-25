@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}コーチダッシュボード{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;">📋 提出された動画 一覧</h2>
+
+{% if submissions %}
+  {% for s in submissions %}
+  <div class="card" style="cursor:pointer;" onclick="location.href='{{ url_for('submission_detail', submission_id=s.id) }}'">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:1rem;">{{ s.users.name }} さん</div>
+        <div class="meta">{{ s.created_at[:10] }}</div>
+        {% if s.notes %}
+          <div style="margin-top:8px;font-size:0.9rem;color:#4a5568;">{{ s.notes[:80] }}{% if s.notes|length > 80 %}...{% endif %}</div>
+        {% endif %}
+      </div>
+      <div>
+        {% if s.feedback and s.feedback|length > 0 %}
+          <span class="badge badge-done">返信済み</span>
+        {% else %}
+          <span class="badge badge-new">未返信</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card" style="text-align:center;color:#718096;padding:40px;">
+    まだ動画が提出されていません。
+  </div>
+{% endif %}
+{% endblock %}

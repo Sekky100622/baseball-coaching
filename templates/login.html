@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}ログイン{% endblock %}
+{% block content %}
+<div style="max-width:400px;margin:60px auto;">
+  <div class="card">
+    <h2 style="text-align:center;margin-bottom:24px;font-size:1.4rem;">⚾ 野球コーチング</h2>
+    <form method="post">
+      <div style="margin-bottom:14px;">
+        <label>ユーザー名</label>
+        <input type="text" name="username" required autofocus>
+      </div>
+      <div style="margin-bottom:20px;">
+        <label>パスワード</label>
+        <input type="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ログイン</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

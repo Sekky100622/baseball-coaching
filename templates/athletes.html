@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}選手管理{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;">👥 選手管理</h2>
+
+<!-- Add Athlete -->
+<div class="card">
+  <h3 style="margin-bottom:16px;">選手を追加</h3>
+  <form method="post" action="{{ url_for('add_athlete') }}">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div>
+        <label>名前</label>
+        <input type="text" name="name" placeholder="山田太郎" required>
+      </div>
+      <div>
+        <label>ユーザー名（ID）</label>
+        <input type="text" name="username" placeholder="yamada" required>
+      </div>
+      <div>
+        <label>パスワード</label>
+        <input type="text" name="password" placeholder="初期パスワード" required>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">追加する</button>
+  </form>
+</div>
+
+<!-- Athlete List -->
+<div class="card">
+  <h3 style="margin-bottom:14px;">登録済み選手（{{ athletes|length }}人）</h3>
+  {% if athletes %}
+  <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+    <thead>
+      <tr style="border-bottom:2px solid #e2e8f0;">
+        <th style="text-align:left;padding:8px;">名前</th>
+        <th style="text-align:left;padding:8px;">ユーザー名</th>
+        <th style="text-align:left;padding:8px;">登録日</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in athletes %}
+      <tr style="border-bottom:1px solid #f0f4f8;">
+        <td style="padding:10px 8px;font-weight:500;">{{ a.name }}</td>
+        <td style="padding:10px 8px;color:#718096;">{{ a.username }}</td>
+        <td style="padding:10px 8px;color:#718096;">{{ a.created_at[:10] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="text-align:center;color:#718096;padding:20px;">まだ選手が登録されていません。</div>
+  {% endif %}
+</div>
+{% endblock %}

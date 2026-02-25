@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}動画詳細{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('coach_dashboard') if session.role == 'coach' else url_for('athlete_dashboard') }}"
+   style="font-size:0.9rem;color:#2b6cb0;text-decoration:none;">← 戻る</a>
+
+<div class="card" style="margin-top:14px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+    <div>
+      {% if session.role == 'coach' %}
+        <h2>{{ sub.users.name }} さんの動画</h2>
+      {% else %}
+        <h2>提出した動画</h2>
+      {% endif %}
+      <div class="meta">{{ sub.created_at[:10] }}</div>
+    </div>
+  </div>
+
+  <!-- Video Player -->
+  <video controls style="width:100%;max-height:480px;border-radius:8px;background:#000;margin-bottom:16px;">
+    <source src="{{ sub.video_url }}">
+    お使いのブラウザは動画再生に対応していません。
+  </video>
+
+  <!-- Notes -->
+  <div style="margin-bottom:20px;">
+    <div style="font-weight:600;margin-bottom:6px;">💬 選手のコメント・仮説</div>
+    <div style="background:#f7fafc;padding:14px;border-radius:8px;font-size:0.95rem;line-height:1.7;">
+      {{ sub.notes if sub.notes else '（コメントなし）' }}
+    </div>
+  </div>
+
+  <!-- Feedback -->
+  <div>
+    <div style="font-weight:600;margin-bottom:10px;">📝 フィードバック</div>
+    {% if sub.feedback %}
+      {% for f in sub.feedback %}
+      <div style="background:#ebf8ff;padding:14px;border-radius:8px;margin-bottom:10px;line-height:1.7;font-size:0.95rem;">
+        {{ f.content }}
+        <div class="meta" style="margin-top:6px;">{{ f.created_at[:10] }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div style="color:#718096;font-size:0.9rem;">まだフィードバックはありません。</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Coach Feedback Form -->
+{% if session.role == 'coach' %}
+<div class="card">
+  <h3 style="margin-bottom:14px;">フィードバックを追加</h3>
+  <form method="post" action="{{ url_for('add_feedback', submission_id=sub.id) }}">
+    <textarea name="content" rows="5" placeholder="フィードバックを入力してください..." required></textarea>
+    <button type="submit" class="btn btn-success" style="margin-top:12px;">送信する</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

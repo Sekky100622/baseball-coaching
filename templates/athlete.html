@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}マイページ{% endblock %}
+{% block content %}
+<h2 style="margin-bottom:20px;">こんにちは、{{ session.name }} さん</h2>
+
+<!-- Upload Form -->
+<div class="card">
+  <h3 style="margin-bottom:16px;">📹 動画をアップロード</h3>
+  <form method="post" action="{{ url_for('upload_video') }}" enctype="multipart/form-data">
+    <div style="margin-bottom:14px;">
+      <label>動画ファイル</label>
+      <input type="file" name="video" accept="video/*" required>
+    </div>
+    <div style="margin-bottom:16px;">
+      <label>考えや仮説（何を改善したいか、気になっていることなど）</label>
+      <textarea name="notes" rows="4" placeholder="例：スイング時に体が開いている気がします。どこを意識すればいいでしょうか？"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">アップロードする</button>
+  </form>
+</div>
+
+<!-- Submission List -->
+<h3 style="margin-bottom:14px;">📋 提出済み動画</h3>
+{% if submissions %}
+  {% for s in submissions %}
+  <div class="card" style="cursor:pointer;" onclick="location.href='{{ url_for('submission_detail', submission_id=s.id) }}'">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-weight:600;">{{ s.created_at[:10] }} の動画</div>
+        <div class="meta">{{ s.notes[:60] if s.notes else 'メモなし' }}{% if s.notes and s.notes|length > 60 %}...{% endif %}</div>
+      </div>
+      <div>
+        {% if s.feedback and s.feedback|length > 0 %}
+          <span class="badge badge-done">フィードバックあり ✓</span>
+        {% else %}
+          <span class="badge badge-new">フィードバック待ち</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card" style="text-align:center;color:#718096;padding:40px;">
+    まだ動画がありません。最初の動画をアップロードしてみましょう！
+  </div>
+{% endif %}
+{% endblock %}
